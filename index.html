@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Golden Print - مطبعة بوسترات وأغلفة</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: #0a0a0a;
+      color: #f0f0f0;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #141414;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #d4af37;
+      border-radius: 10px;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ===== SHIMMER ===== */
+    .shimmer {
+      background: linear-gradient(135deg, #d4af37 0%, #f9e28c 25%, #d4af37 50%, #f9e28c 75%, #d4af37 100%);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmerMove 3s ease-in-out infinite;
+    }
+    @keyframes shimmerMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 999;
+      background: rgba(10, 10, 10, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+      padding: 10px 0;
+    }
+    .header-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 26px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .logo .gold { color: #d4af37; }
+    .logo .print { color: #fff; }
+    .logo i { color: #d4af37; font-size: 22px; margin-left: 6px; }
+    .nav-links { display: flex; gap: 22px; font-weight: 700; flex-wrap: wrap; }
+    .nav-links a { color: #aaa; font-size: 14px; transition: 0.3s; position: relative; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -5px; right: 0; width: 0%; height: 2px; background: #d4af37; transition: 0.3s; }
+    .nav-links a:hover { color: #fff; }
+    .nav-links a:hover::after { width: 100%; }
+    .header-btns { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .btn-call {
+      background: #e74c3c; color: #fff; padding: 6px 18px; border-radius: 50px; font-weight: 900; font-size: 13px;
+      transition: 0.3s; display: flex; align-items: center; gap: 6px; border: 2px solid #e74c3c;
+    }
+    .btn-call:hover { background: #c0392b; transform: scale(1.05); box-shadow: 0 0 30px rgba(231,76,60,0.4); }
+    .btn-quote-header {
+      background: #d4af37; color: #000; padding: 6px 18px; border-radius: 50px; font-weight: 900; font-size: 13px;
+      transition: 0.3s; display: flex; align-items: center; gap: 6px; border: 2px solid #d4af37; cursor: pointer;
+    }
+    .btn-quote-header:hover { background: #fff; transform: scale(1.05); }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center; position: relative; margin-top: 65px;
+      background: url('https://i.ibb.co/nM1phcQB/IMG-20260130-WA0018.jpg') no-repeat center center/cover;
+      background-attachment: fixed; overflow: hidden;
+    }
+    .hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.4) 100%); z-index: 1; }
+    #particles-container { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+    .particle { position: absolute; width: 5px; height: 5px; background: #d4af37; border-radius: 50%; opacity: 0; box-shadow: 0 0 15px #d4af37; animation: floatParticle linear infinite; }
+    @keyframes floatParticle { 0% { opacity: 0; transform: translateY(100vh) scale(0.5); } 10% { opacity: 0.8; } 90% { opacity: 0.8; } 100% { opacity: 0; transform: translateY(-10vh) scale(1.2); } }
+    .hero-content { position: relative; z-index: 2; max-width: 700px; }
+    .hero-content .tag { color: #d4af37; font-weight: 900; font-size: 13px; letter-spacing: 3px; background: rgba(212,175,55,0.15); padding: 5px 20px; border-radius: 50px; display: inline-block; border: 1px solid rgba(212,175,55,0.25); margin-bottom: 15px; }
+    .hero-content h1 { font-size: 55px; font-weight: 900; line-height: 1.1; margin-bottom: 15px; }
+    .hero-content h1 .highlight { color: #d4af37; }
+    .hero-content .typing-wrapper { font-size: 22px; color: #bbb; margin-bottom: 25px; min-height: 45px; }
+    .hero-content .typing-wrapper .type-text { color: #d4af37; font-weight: 900; border-left: 3px solid #d4af37; padding-left: 8px; animation: blink 0.7s step-end infinite; }
+    @keyframes blink { 50% { border-color: transparent; } }
+    .hero-content p { font-size: 19px; color: #ccc; line-height: 1.8; margin-bottom: 25px; }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-primary { background: #d4af37; color: #000; padding: 12px 35px; border-radius: 50px; font-weight: 900; font-size: 17px; border: none; cursor: pointer; transition: 0.3s; font-family: 'Cairo', sans-serif; display: inline-flex; align-items: center; gap: 8px; }
+    .btn-primary:hover { transform: translateY(-4px); box-shadow: 0 0 40px rgba(212,175,55,0.4); background: #fff; }
+    .btn-red { background: #e74c3c; border: 2px solid #e74c3c; color: #fff; padding: 12px 35px; border-radius: 50px; font-weight: 900; font-size: 17px; cursor: pointer; transition: 0.3s; font-family: 'Cairo', sans-serif; display: inline-flex; align-items: center; gap: 8px; }
+    .btn-red:hover { background: #c0392b; transform: translateY(-4px); box-shadow: 0 0 40px rgba(231,76,60,0.4); }
+
+    /* ===== MARQUEE ===== */
+    .marquee-section {
+      background: #111; border-bottom: 1px solid #1a1a1a; padding: 12px 0; overflow: hidden;
+    }
+    .marquee-content {
+      display: flex; gap: 50px; white-space: nowrap; animation: marqueeScroll 25s linear infinite;
+      font-size: 18px; font-weight: 700; color: #ddd;
+    }
+    .marquee-content i { color: #d4af37; margin: 0 8px; }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* ===== ABOUT ===== */
+    .about { padding: 70px 0; background: #0f0f0f; border-bottom: 1px solid #1a1a1a; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+    .about-text h2 { font-size: 34px; font-weight: 900; margin-bottom: 15px; }
+    .about-text h2 span { color: #d4af37; }
+    .about-text p { font-size: 16px; line-height: 1.9; color: #aaa; margin-bottom: 12px; }
+    .about-text .owner { color: #d4af37; font-weight: 900; font-size: 18px; }
+    .about-text .quote { color: #d4af37; font-weight: 700; font-size: 17px; margin-top: 10px; }
+    .about-image { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; }
+    .about-image img { width: 100%; max-width: 260px; border-radius: 20px; border: 2px solid #222; transition: 0.5s; object-fit: cover; aspect-ratio: 4/3; image-rendering: auto; -webkit-optimize-contrast: optimize; }
+    .about-image img:hover { transform: scale(1.04); border-color: #d4af37; box-shadow: 0 0 40px rgba(212,175,55,0.15); }
+
+    /* ===== SERVICES (3D Flip) ===== */
+    .services { padding: 70px 0; background: #0a0a0a; border-bottom: 1px solid #1a1a1a; }
+    .services-title { text-align: center; font-size: 34px; font-weight: 900; margin-bottom: 45px; }
+    .services-title span { color: #d4af37; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+    .flip-card { background: transparent; height: 300px; perspective: 1000px; }
+    .flip-inner { position: relative; width: 100%; height: 100%; transition: transform 0.8s ease; transform-style: preserve-3d; }
+    .flip-card:hover .flip-inner { transform: rotateY(180deg); }
+    .flip-front, .flip-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 20px; padding: 30px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border: 1px solid #1a1a1a; }
+    .flip-front { background: #141414; }
+    .flip-front i { font-size: 50px; color: #d4af37; margin-bottom: 20px; }
+    .flip-front h3 { font-size: 24px; font-weight: 900; color: #fff; }
+    .flip-front p { color: #888; font-size: 14px; margin-top: 8px; }
+    .flip-back { background: #1a1a1a; transform: rotateY(180deg); border-color: #d4af37; }
+    .flip-back h3 { color: #d4af37; font-size: 22px; font-weight: 900; margin-bottom: 12px; }
+    .flip-back p { color: #bbb; font-size: 15px; line-height: 1.8; }
+    .flip-back .btn-sm { margin-top: 15px; background: #d4af37; color: #000; padding: 8px 25px; border-radius: 50px; font-weight: 900; border: none; cursor: pointer; font-family: 'Cairo', sans-serif; transition: 0.3s; }
+    .flip-back .btn-sm:hover { background: #fff; }
+
+    /* ===== PORTFOLIO (Slider) ===== */
+    .portfolio { padding: 70px 0; background: #0f0f0f; border-bottom: 1px solid #1a1a1a; }
+    .portfolio-title { text-align: center; font-size: 34px; font-weight: 900; margin-bottom: 45px; }
+    .portfolio-title span { color: #d4af37; }
+    .slider-container { position: relative; max-width: 800px; margin: 0 auto; overflow: hidden; border-radius: 24px; border: 2px solid #1a1a1a; }
+    .slider-track { display: flex; transition: transform 0.7s ease; }
+    .slider-track img { width: 100%; height: 450px; object-fit: cover; flex-shrink: 0; image-rendering: auto; -webkit-optimize-contrast: optimize; }
+    .slider-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.7); color: #fff; border: none; width: 50px; height: 50px; border-radius: 50%; font-size: 24px; cursor: pointer; transition: 0.3s; z-index: 5; backdrop-filter: blur(4px); border: 1px solid rgba(212,175,55,0.3); }
+    .slider-btn:hover { background: #d4af37; color: #000; }
+    .slider-btn.prev { left: 15px; }
+    .slider-btn.next { right: 15px; }
+    .slider-dots { display: flex; justify-content: center; gap: 12px; margin-top: 20px; }
+    .slider-dots .dot { width: 12px; height: 12px; border-radius: 50%; background: #333; cursor: pointer; transition: 0.3s; border: none; }
+    .slider-dots .dot.active { background: #d4af37; box-shadow: 0 0 20px rgba(212,175,55,0.4); }
+
+    /* ===== STATS ===== */
+    .stats { padding: 70px 0; background: #0a0a0a; border-bottom: 1px solid #1a1a1a; }
+    .stats-title { text-align: center; font-size: 34px; font-weight: 900; margin-bottom: 45px; }
+    .stats-title span { color: #d4af37; }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; max-width: 700px; margin: 0 auto; }
+    .stat-item { text-align: center; }
+    .stat-circle { width: 140px; height: 140px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; position: relative; background: #141414; }
+    .stat-circle svg { transform: rotate(-90deg); width: 140px; height: 140px; }
+    .stat-circle .bg { fill: none; stroke: #222; stroke-width: 7; }
+    .stat-circle .progress { fill: none; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 377; stroke-dashoffset: 377; transition: stroke-dashoffset 1.8s ease; }
+    .stat-circle .progress.gold { stroke: #d4af37; }
+    .stat-circle .progress.blue { stroke: #3498db; }
+    .stat-circle .progress.green { stroke: #2ecc71; }
+    .stat-circle .center { position: absolute; font-size: 26px; font-weight: 900; color: #fff; font-family: 'Orbitron', sans-serif; }
+    .stat-item .label { font-size: 17px; font-weight: 700; color: #ddd; }
+    .stat-item .desc { font-size: 13px; color: #666; margin-top: 2px; }
+
+    /* ===== TESTIMONIALS ===== */
+    .testimonials { padding: 70px 0; background: #0f0f0f; border-bottom: 1px solid #1a1a1a; }
+    .testimonials-title { text-align: center; font-size: 34px; font-weight: 900; margin-bottom: 45px; }
+    .testimonials-title span { color: #d4af37; }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; }
+    .testimonial-card { background: #121212; border-radius: 20px; padding: 20px 24px; border: 1px solid #1a1a1a; transition: 0.4s; }
+    .testimonial-card:hover { border-color: #d4af37; transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.6); }
+    .testimonial-card .stars { color: #f1c40f; font-size: 15px; margin-bottom: 8px; }
+    .testimonial-card .text { font-size: 15px; line-height: 1.8; color: #bbb; margin-bottom: 10px; }
+    .testimonial-card .author { font-weight: 700; color: #d4af37; font-size: 14px; }
+
+    /* ===== ORDER SECTION (جديد) ===== */
+    .order-section { padding: 70px 0; background: #0a0a0a; border-bottom: 1px solid #1a1a1a; scroll-margin-top: 80px; }
+    .order-title { text-align: center; font-size: 34px; font-weight: 900; margin-bottom: 45px; }
+    .order-title span { color: #d4af37; }
+    .order-box { max-width: 600px; margin: 0 auto; background: #121212; border-radius: 24px; padding: 40px; border: 1px solid #1a1a1a; transition: 0.4s; }
+    .order-box:hover { border-color: #d4af37; box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+    .order-box input, .order-box select {
+      width: 100%; padding: 14px 18px; margin-bottom: 16px; border-radius: 14px;
+      border: 1px solid #2a2a2a; background: #0a0a0a; color: #fff; font-size: 16px;
+      font-family: 'Cairo', sans-serif; outline: none; transition: 0.3s;
+    }
+    .order-box input:focus, .order-box select:focus { border-color: #d4af37; box-shadow: 0 0 20px rgba(212,175,55,0.05); }
+    .order-box select option { background: #0a0a0a; }
+    .btn-order-wa {
+      width: 100%; padding: 16px; background: #f1c40f; color: #000; border: none;
+      border-radius: 60px; font-weight: 900; font-size: 20px; cursor: pointer;
+      transition: 0.3s; font-family: 'Cairo', sans-serif;
+      box-shadow: 0 0 30px rgba(241,196,15,0.3);
+    }
+    .btn-order-wa:hover { background: #fff; transform: scale(1.02); box-shadow: 0 0 50px rgba(241,196,15,0.5); }
+
+    /* ===== CONTACT + MAP ===== */
+    .contact { padding: 70px 0; background: #0a0a0a; border-bottom: 1px solid #1a1a1a; scroll-margin-top: 80px; }
+    .contact-title { text-align: center; font-size: 34px; font-weight: 900; margin-bottom: 45px; }
+    .contact-title span { color: #d4af37; }
+    .contact-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 1100px; margin: 0 auto; align-items: start; }
+    .contact-box { background: #121212; border-radius: 24px; padding: 30px 35px; border: 1px solid #1a1a1a; transition: 0.4s; }
+    .contact-box:hover { border-color: #d4af37; box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+    .contact-item { display: flex; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid #1a1a1a; }
+    .contact-item:last-child { border-bottom: none; }
+    .contact-item i { font-size: 20px; color: #d4af37; width: 32px; text-align: center; }
+    .contact-item .info .label { font-size: 12px; color: #666; font-weight: 700; letter-spacing: 1px; }
+    .contact-item .info .value { font-size: 17px; font-weight: 700; color: #eee; font-family: 'Orbitron', sans-serif; direction: ltr; text-align: right; }
+    .contact-item .info .value.address { font-family: 'Cairo', sans-serif; font-weight: 400; font-size: 15px; color: #bbb; direction: rtl; line-height: 1.8; }
+    .contact-item .info .value.address strong { color: #d4af37; }
+    .contact-item .info .value a { transition: 0.3s; }
+    .contact-item .info .value a.phone-link { color: #e74c3c; }
+    .contact-item .info .value a.phone-link:hover { color: #fff; }
+    .contact-item .info .value a.whatsapp-link { color: #25d366; }
+    .contact-item .info .value a.whatsapp-link:hover { color: #fff; }
+    .contact-item .info .value .landline-placeholder { color: #444; letter-spacing: 2px; }
+    .map-container { border-radius: 24px; overflow: hidden; border: 2px solid #1a1a1a; height: 400px; transition: 0.4s; }
+    .map-container:hover { border-color: #d4af37; box-shadow: 0 0 40px rgba(212,175,55,0.05); }
+    .map-container iframe { width: 100%; height: 100%; border: none; filter: grayscale(0.3) invert(0.1); }
+
+    /* ===== FLOATING WHATSAPP ===== */
+    .floating-wa { position: fixed; bottom: 30px; left: 30px; z-index: 9999; background: #25d366; color: #fff; width: 65px; height: 65px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 34px; box-shadow: 0 0 30px rgba(37,211,102,0.3); transition: 0.3s; border: 3px solid #fff; animation: pulse 2s infinite; }
+    .floating-wa:hover { transform: scale(1.12); box-shadow: 0 0 50px rgba(37,211,102,0.5); }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.4); } 70% { box-shadow: 0 0 0 15px rgba(37,211,102,0); } 100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); } }
+
+    /* ===== SCROLL TO TOP ===== */
+    .scroll-top { position: fixed; bottom: 30px; right: 30px; z-index: 9999; background: #d4af37; color: #000; width: 55px; height: 55px; border-radius: 50%; display: none; align-items: center; justify-content: center; font-size: 26px; box-shadow: 0 0 30px rgba(212,175,55,0.3); transition: 0.3s; border: 2px solid #fff; cursor: pointer; }
+    .scroll-top.show { display: flex; }
+    .scroll-top:hover { transform: scale(1.1) translateY(-5px); box-shadow: 0 0 50px rgba(212,175,55,0.5); }
+
+    /* ===== MODAL ===== */
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(6px); z-index: 99999; display: none; align-items: center; justify-content: center; }
+    .modal-overlay.active { display: flex; }
+    .modal-box { background: #141414; max-width: 480px; width: 92%; padding: 35px; border-radius: 28px; border: 1px solid #d4af37; box-shadow: 0 0 60px rgba(212,175,55,0.1); animation: slideUp 0.4s ease; }
+    @keyframes slideUp { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .modal-box h2 { color: #d4af37; font-size: 28px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+    .modal-close { font-size: 32px; cursor: pointer; color: #666; transition: 0.3s; line-height: 1; }
+    .modal-close:hover { color: #fff; transform: rotate(90deg); }
+    .modal-box .sub { color: #888; font-size: 14px; margin-bottom: 20px; }
+    .modal-box input, .modal-box select { width: 100%; padding: 12px 16px; margin-bottom: 14px; border-radius: 14px; border: 1px solid #2a2a2a; background: #0a0a0a; color: #fff; font-size: 15px; font-family: 'Cairo', sans-serif; outline: none; transition: 0.3s; }
+    .modal-box input:focus, .modal-box select:focus { border-color: #d4af37; box-shadow: 0 0 20px rgba(212,175,55,0.05); }
+    .modal-box .btn-submit { width: 100%; padding: 14px; background: #d4af37; color: #000; border: none; border-radius: 60px; font-weight: 900; font-size: 18px; cursor: pointer; transition: 0.3s; font-family: 'Cairo', sans-serif; }
+    .modal-box .btn-submit:hover { background: #fff; box-shadow: 0 0 40px rgba(212,175,55,0.25); }
+
+    /* ===== FOOTER ===== */
+    footer { background: #060606; padding: 30px 0 20px; text-align: center; border-top: 2px solid #d4af37; }
+    footer .social i { font-size: 22px; margin: 0 10px; color: #444; transition: 0.3s; cursor: pointer; }
+    footer .social i:hover { color: #d4af37; transform: translateY(-4px); }
+    footer .footer-clock { font-family: 'Orbitron', sans-serif; color: #d4af37; font-size: 20px; margin: 15px 0 10px; letter-spacing: 2px; }
+    footer p { color: #555; font-size: 13px; margin-top: 5px; }
+    footer p span { color: #d4af37; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .header-flex { flex-direction: column; gap: 6px; }
+      .nav-links { gap: 10px; flex-wrap: wrap; justify-content: center; }
+      .hero { min-height: 80vh; margin-top: 140px; background-attachment: scroll; }
+      .hero-content h1 { font-size: 32px; }
+      .hero-content .typing-wrapper { font-size: 17px; min-height: 35px; }
+      .hero-content p { font-size: 16px; }
+      .about-grid { grid-template-columns: 1fr; gap: 25px; }
+      .about-image img { max-width: 100%; height: auto; }
+      .services-grid { grid-template-columns: 1fr; }
+      .flip-card { height: 260px; }
+      .slider-track img { height: 250px; }
+      .stats-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .contact-wrapper { grid-template-columns: 1fr; }
+      .map-container { height: 250px; }
+      .logo { font-size: 22px; }
+      .stat-circle { width: 110px; height: 110px; }
+      .stat-circle svg { width: 110px; height: 110px; }
+      .stat-circle .center { font-size: 22px; }
+      .floating-wa { width: 55px; height: 55px; font-size: 28px; bottom: 20px; left: 20px; }
+      .scroll-top { width: 45px; height: 45px; font-size: 20px; bottom: 20px; right: 20px; }
+      .header-btns .btn-call { font-size: 11px; padding: 4px 12px; }
+      .header-btns .btn-quote-header { font-size: 11px; padding: 4px 12px; }
+      .marquee-content { font-size: 14px; gap: 30px; }
+      .order-box { padding: 25px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="container header-flex">
+      <div class="logo"><i class="fas fa-print"></i><span class="gold shimmer">GOLDEN</span><span class="print">PRINT</span></div>
+      <ul class="nav-links">
+        <li><a href="#">الرئيسية</a></li>
+        <li><a href="#about">عن المطبعة</a></li>
+        <li><a href="#services">خدماتنا</a></li>
+        <li><a href="#portfolio">أعمالنا</a></li>
+        <li><a href="#orderSection">اطلب شغلك</a></li>
+        <li><a href="#contact">تواصل معنا</a></li>
+      </ul>
+      <div class="header-btns">
+        <a href="#contact" class="btn-call"><i class="fas fa-phone-alt"></i> اتصل بنا</a>
+        <button class="btn-quote-header" onclick="openQuote()"><i class="fas fa-file-invoice"></i> عرض سعر</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="home">
+    <div id="particles-container"></div>
+    <div class="container hero-content">
+      <div class="tag"><i class="fas fa-crown"></i> مطبعة فاخرة</div>
+      <h1>طباعة <span class="highlight shimmer">بوسترات</span> و <span class="highlight shimmer">أغلفة</span></h1>
+      <div class="typing-wrapper"><span class="type-text" id="typed-text"></span></div>
+      <p>أفضل خدمات طباعة البوسترات، الأغلفة، القص والتجليد. دقة عالية، تشطيبات فاخرة، وخبرة أكثر من ٢٠ عاماً.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})"><i class="fas fa-cogs"></i> خدماتنا</button>
+        <button class="btn-red" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})"><i class="fas fa-phone-alt"></i> اتصل بنا</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MARQUEE ===== -->
+  <section class="marquee-section">
+    <div class="marquee-content">
+      <span><i class="fas fa-poster"></i> طباعة بوسترات فاخرة</span>
+      <span><i class="fas fa-book"></i> أغلفة كتب ومجلات</span>
+      <span><i class="fas fa-cut"></i> قص وتجليد ورق</span>
+      <span><i class="fas fa-paint-brush"></i> تشطيبات مميزة (لامع / غير لامع)</span>
+      <span><i class="fas fa-ruler-combined"></i> مقاسات مخصصة</span>
+      <span><i class="fas fa-palette"></i> ألوان دقيقة عالية الجودة</span>
+      <span><i class="fas fa-poster"></i> طباعة بوسترات فاخرة</span>
+      <span><i class="fas fa-book"></i> أغلفة كتب ومجلات</span>
+      <span><i class="fas fa-cut"></i> قص وتجليد ورق</span>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <h2>عن <span class="shimmer">Golden Print</span></h2>
+          <p>مطبعة <strong>Golden Print</strong> متخصصة في <strong>طباعة البوسترات والأغلفة</strong> بكافة أنواعها، تأسست على يد <span class="owner">الأستاذ أحمد يوسف العسكري</span>، بخبرة تزيد عن ٢٠ عاماً.</p>
+          <p>نستخدم أحدث ماكينات الطباعة الألمانية واليابانية، ونقدم خدمات <strong>القص والتجليد</strong> بدقة متناهية، ونهتم بتشطيب الورق بأعلى جودة (لامع، غير لامع، مخملي).</p>
+          <p>نعمل مع دور النشر، الشركات الإعلانية، والمصممين لتقديم منتجات طباعية احترافية.</p>
+          <div class="quote"><i class="fas fa-quote-right"></i> "الشغل مش شغل، الشغل أمانة" – أ. أحمد يوسف العسكري</div>
+        </div>
+        <div class="about-image">
+          <img src="https://i.ibb.co/TD18JwwL/IMG-20260130-WA0020.jpg" alt="مقص ورق" loading="lazy" />
+          <img src="https://i.ibb.co/yFs8hTXG/IMG-20260130-WA0019.jpg" alt="مكنة طباعة" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES (3D Flip) ===== -->
+  <section class="services" id="services">
+    <div class="container">
+      <h2 class="services-title">🛠️ <span class="shimmer">خدماتنا</span> المميزة</h2>
+      <div class="services-grid">
+        <!-- بطاقة 1: بوسترات -->
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-front"><i class="fas fa-poster"></i><h3>طباعة بوسترات</h3><p>مقاسات مختلفة، ألوان زاهية، تشطيب فاخر</p></div>
+            <div class="flip-back"><h3>طباعة بوسترات</h3><p>نطبع البوسترات الدعائية، بوسترات الحائط، بوسترات المعارض بأعلى جودة وأفضل أنواع الورق.</p><button class="btn-sm" onclick="openQuote()">اطلب عرض سعر</button></div>
+          </div>
+        </div>
+        <!-- بطاقة 2: أغلفة -->
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-front"><i class="fas fa-book-open"></i><h3>طباعة أغلفة</h3><p>أغلفة كتب، مجلات، كتالوجات فاخرة</p></div>
+            <div class="flip-back"><h3>طباعة أغلفة</h3><p>ننتج أغلفة مميزة للكتب والمجلات والكتالوجات، مع إمكانية التغليف الحراري والتشكيل.</p><button class="btn-sm" onclick="openQuote()">اطلب عرض سعر</button></div>
+          </div>
+        </div>
+        <!-- بطاقة 3: قص وتجليد -->
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-front"><i class="fas fa-cut"></i><h3>قص وتجليد</h3><p>قص دقيق، تجليد احترافي، تشطيبات مثالية</p></div>
+            <div class="flip-back"><h3>قص وتجليد</h3><p>نقدم خدمات القص الدقيق، التجليد الفاخر، والتشطيب النهائي للأوراق والكتب بأحدث الماكينات.</p><button class="btn-sm" onclick="openQuote()">اطلب عرض سعر</button></div>
+          </div>
+        </div>
+      </div>
+      <!-- زر اطلب شغلك تحت الخدمات -->
+      <div style="text-align:center; margin-top:40px;">
+        <button onclick="document.getElementById('orderSection').scrollIntoView({behavior:'smooth'})" style="background:#d4af37;color:#000;padding:16px 60px;border-radius:60px;font-weight:900;font-size:22px;border:none;cursor:pointer;transition:0.3s;font-family:'Cairo',sans-serif;box-shadow:0 0 30px rgba(212,175,55,0.3);">
+          <i class="fas fa-hand-holding-heart"></i> اطلب شغلك
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PORTFOLIO (Slider) ===== -->
+  <section class="portfolio" id="portfolio">
+    <div class="container">
+      <h2 class="portfolio-title">🖼️ <span class="shimmer">معرض</span> أعمالنا</h2>
+      <div class="slider-container">
+        <div class="slider-track" id="sliderTrack">
+          <img src="https://i.ibb.co/nM1phcQB/IMG-20260130-WA0018.jpg" alt="واجهة المكتب" loading="lazy" />
+          <img src="https://i.ibb.co/yFs8hTXG/IMG-20260130-WA0019.jpg" alt="مكنة طباعة" loading="lazy" />
+          <img src="https://i.ibb.co/TD18JwwL/IMG-20260130-WA0020.jpg" alt="مقص ورق" loading="lazy" />
+        </div>
+        <button class="slider-btn prev" onclick="moveSlide(-1)">❮</button>
+        <button class="slider-btn next" onclick="moveSlide(1)">❯</button>
+        <div class="slider-dots" id="sliderDots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STATS ===== -->
+  <section class="stats" id="stats">
+    <div class="container">
+      <h2 class="stats-title">📊 <span class="shimmer">أرقام</span> الجودة</h2>
+      <div class="stats-grid">
+        <div class="stat-item"><div class="stat-circle"><svg viewBox="0 0 140 140"><circle class="bg" cx="70" cy="70" r="60"/><circle class="progress gold" cx="70" cy="70" r="60" id="circle1"/></svg><div class="center" id="counter1">0%</div></div><div class="label">جودة الشغل</div><div class="desc">دقة ألوان وتشطيب فاخر</div></div>
+        <div class="stat-item"><div class="stat-circle"><svg viewBox="0 0 140 140"><circle class="bg" cx="70" cy="70" r="60"/><circle class="progress blue" cx="70" cy="70" r="60" id="circle2"/></svg><div class="center" id="counter2">0%</div></div><div class="label">آراء العاملين</div><div class="desc">رضا فريق العمل</div></div>
+        <div class="stat-item"><div class="stat-circle"><svg viewBox="0 0 140 140"><circle class="bg" cx="70" cy="70" r="60"/><circle class="progress green" cx="70" cy="70" r="60" id="circle3"/></svg><div class="center" id="counter3">0%</div></div><div class="label">انتظام العمال</div><div class="desc">التزام وإنتاجية</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <h2 class="testimonials-title">💬 <span class="shimmer">آراء</span> عملائنا</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><div class="text">بجد الجوده تحفه والمعاد بالظبط شكرا ليكو 🥰</div><div class="author">— أحمد س.</div></div>
+        <div class="testimonial-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><div class="text">والله انا عملت عندكو مره واحده بس ومن ساعتها مش بعمل غير عندكو بجد افضل👌 مطبعه 🇪🇬</div><div class="author">— محمد ر.</div></div>
+        <div class="testimonial-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><div class="text">بجد بجد شكراا اوي على المعامله جميله جدا والناس هناك محترمه جدا ❤</div><div class="author">— سارة م.</div></div>
+        <div class="testimonial-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><div class="text">بالتوفيق يارب ليكو 💜</div><div class="author">— خالد ي.</div></div>
+        <div class="testimonial-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><div class="text">متعاملتش غير مع شخص واحد الاسطى نسيم اللي على المقص بجد بجد يستاهل كل خير راجل محترم وخبره اوي في شغلو ربنا يوفقو 🥰💜</div><div class="author">— عمر ف.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ORDER SECTION (جديد) ===== -->
+  <section class="order-section" id="orderSection">
+    <div class="container">
+      <h2 class="order-title">📋 <span class="shimmer">اطلب</span> شغلك</h2>
+      <div class="order-box">
+        <form id="orderForm" onsubmit="sendOrder(event)">
+          <input type="text" id="orderName" placeholder="👤 الاسم بالكامل" required />
+          <input type="text" id="orderCompany" placeholder="🏢 اسم الشركة (اختياري)" />
+          <select id="orderService" required>
+            <option value="">📌 اختر الخدمة</option>
+            <option value="طباعة بوسترات">طباعة بوسترات</option>
+            <option value="طباعة أغلفة">طباعة أغلفة</option>
+            <option value="قص وتجليد">قص وتجليد</option>
+            <option value="خدمة أخرى">خدمة أخرى</option>
+          </select>
+          <select id="orderPaperType" required>
+            <option value="">📄 اختر نوع الورق</option>
+            <option value="ربع">ربع</option>
+            <option value="سدس">سدس</option>
+            <option value="خمس">خمس</option>
+          </select>
+          <input type="text" id="orderWeight" placeholder="⚖️ مقاس الورق (بالجرام) مثال: 100 جرام" required />
+          <input type="tel" id="orderPhone" placeholder="📱 رقم الهاتف" required />
+          <button type="submit" class="btn-order-wa"><i class="fab fa-whatsapp"></i> اطلب الآن</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT + MAP ===== -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <h2 class="contact-title">📞 <span class="shimmer">التواصل</span> معنا</h2>
+      <div class="contact-wrapper">
+        <div class="contact-box">
+          <div class="contact-item"><i class="fas fa-phone-alt"></i><div class="info"><div class="label">الرقم الأرضي</div><div class="value landline-placeholder">- - - - - - - - - -</div></div></div>
+          <div class="contact-item"><i class="fab fa-whatsapp" style="color:#25d366;"></i><div class="info"><div class="label">رقم الواتساب</div><div class="value"><a href="https://wa.me/201000209433" target="_blank" class="whatsapp-link">01000209433</a></div></div></div>
+          <div class="contact-item"><i class="fas fa-mobile-alt"></i><div class="info"><div class="label">رقم الموبايل</div><div class="value"><a href="tel:01000209494" class="phone-link">01000209494</a></div></div></div>
+          <div class="contact-item"><i class="fas fa-location-dot"></i><div class="info"><div class="label">عنوان المطبعة</div><div class="value address">مصر _ محافظة الغربية _ المحلة الكبرى _ أبو راضي _ طريق عزبة تومه _ بجوار مصنع الزيت _ <strong>[ Golden Print ]</strong></div></div></div>
+        </div>
+        <div class="map-container">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3420.0!2d31.1667!3d30.9667!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzDCsDU4JzAwLjAiTiAzMcKwMTAnMDAuMCJF!5e0!3m2!1sar!2seg!4v1700000000000" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <div class="social"><i class="fab fa-facebook"></i><i class="fab fa-instagram"></i><i class="fab fa-youtube"></i><i class="fab fa-tiktok"></i></div>
+      <div class="footer-clock" id="clockDisplay">00:00:00</div>
+      <p>© 2026 <span class="shimmer">Golden Print</span> - مطبعة بوسترات وأغلفة فاخرة</p>
+    </div>
+  </footer>
+
+  <!-- ===== FLOATING WHATSAPP ===== -->
+  <a href="https://wa.me/201000209494" target="_blank" class="floating-wa" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+
+  <!-- ===== SCROLL TO TOP ===== -->
+  <button class="scroll-top" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></button>
+
+  <!-- ===== MODAL (طلب عرض سعر) ===== -->
+  <div class="modal-overlay" id="quoteModal">
+    <div class="modal-box">
+      <h2><span><i class="fas fa-file-invoice"></i> عرض سعر</span><span class="modal-close" onclick="closeQuote()">&times;</span></h2>
+      <div class="sub">املأ البيانات وسنرسل لك عرض سعر فوري</div>
+      <input type="text" placeholder="👤 الاسم بالكامل" id="quoteName" />
+      <input type="tel" placeholder="📱 رقم الهاتف" id="quotePhone" />
+      <select id="quoteService">
+        <option value="poster">طباعة بوسترات</option>
+        <option value="cover">طباعة أغلفة</option>
+        <option value="cutting">قص وتجليد</option>
+        <option value="other">خدمة أخرى</option>
+      </select>
+      <button class="btn-submit" onclick="sendQuote()"><i class="fas fa-paper-plane"></i> إرسال الطلب</button>
+    </div>
+  </div>
+
+  <!-- ========================================================== -->
+  <script>
+    // =============================================
+    // 1. PARTICLES
+    // =============================================
+    (function() {
+      const container = document.getElementById('particles-container');
+      if (!container) return;
+      for (let i = 0; i < 45; i++) {
+        const p = document.createElement('div');
+        p.classList.add('particle');
+        const size = Math.random() * 4 + 2;
+        p.style.width = size + 'px';
+        p.style.height = size + 'px';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.animationDuration = (Math.random() * 15 + 10) + 's';
+        p.style.animationDelay = (Math.random() * 15) + 's';
+        p.style.opacity = Math.random() * 0.5 + 0.2;
+        container.appendChild(p);
+      }
+    })();
+
+    // =============================================
+    // 2. TYPING
+    // =============================================
+    (function() {
+      const el = document.getElementById('typed-text');
+      if (!el) return;
+      const phrases = ['طباعة بوسترات فاخرة', 'أغلفة كتب ومجلات', 'قص وتجليد احترافي', 'تشطيبات مميزة'];
+      let pIdx = 0, cIdx = 0, del = false;
+      function type() {
+        const curr = phrases[pIdx];
+        if (!del) {
+          el.textContent = curr.substring(0, cIdx + 1);
+          cIdx++;
+          if (cIdx === curr.length) { del = true; setTimeout(type, 2200); return; }
+          setTimeout(type, 110);
+        } else {
+          el.textContent = curr.substring(0, cIdx - 1);
+          cIdx--;
+          if (cIdx === 0) { del = false; pIdx = (pIdx + 1) % phrases.length; setTimeout(type, 400); return; }
+          setTimeout(type, 55);
+        }
+      }
+      type();
+    })();
+
+    // =============================================
+    // 3. COUNTERS + CIRCLE
+    // =============================================
+    (function() {
+      const section = document.querySelector('.stats');
+      let animated = false;
+      const targets = [90, 94, 85];
+      const counters = [
+        document.getElementById('counter1'),
+        document.getElementById('counter2'),
+        document.getElementById('counter3')
+      ];
+      const ids = ['circle1', 'circle2', 'circle3'];
+      const circ = 377;
+
+      function animate() {
+        if (animated) return;
+        animated = true;
+        targets.forEach((t, i) => {
+          const c = document.getElementById(ids[i]);
+          if (c) c.style.strokeDashoffset = circ - (t / 100) * circ;
+          const el = counters[i];
+          if (!el) return;
+          const start = performance.now() + i * 200;
+          const dur = 2000;
+          function update(time) {
+            if (time < start) { requestAnimationFrame(update); return; }
+            const prog = Math.min((time - start) / dur, 1);
+            const eased = 1 - Math.pow(1 - prog, 3);
+            el.textContent = Math.round(eased * t) + '%';
+            if (prog < 1) requestAnimationFrame(update);
+            else el.textContent = t + '%';
+          }
+          requestAnimationFrame(update);
+        });
+      }
+      const obs = new IntersectionObserver((e) => { e.forEach(entry => { if (entry.isIntersecting && !animated) animate(); }); }, { threshold: 0.3 });
+      if (section) obs.observe(section);
+    })();
+
+    // =============================================
+    // 4. PARALLAX
+    // =============================================
+    (function() {
+      const hero = document.querySelector('.hero');
+      if (!hero) return;
+      window.addEventListener('scroll', () => {
+        const s = window.scrollY;
+        if (s < window.innerHeight) hero.style.backgroundPositionY = s * 0.3 + 'px';
+      });
+    })();
+
+    // =============================================
+    // 5. SLIDER
+    // =============================================
+    let slideIndex = 0;
+    const track = document.getElementById('sliderTrack');
+    const dotsContainer = document.getElementById('sliderDots');
+    let totalSlides = 0;
+    if (track) {
+      totalSlides = track.children.length;
+      for (let i = 0; i < totalSlides; i++) {
+        const dot = document.createElement('button');
+        dot.classList.add('dot');
+        if (i === 0) dot.classList.add('active');
+        dot.onclick = () => goToSlide(i);
+        dotsContainer.appendChild(dot);
+      }
+    }
+    function goToSlide(index) {
+      if (!track) return;
+      slideIndex = (index + totalSlides) % totalSlides;
+      track.style.transform = `translateX(-${slideIndex * 100}%)`;
+      document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === slideIndex));
+    }
+    function moveSlide(dir) { goToSlide(slideIndex + dir); }
+    setInterval(() => { moveSlide(1); }, 5000);
+
+    // =============================================
+    // 6. SCROLL TO TOP
+    // =============================================
+    window.addEventListener('scroll', () => {
+      const btn = document.getElementById('scrollTopBtn');
+      if (window.scrollY > 500) btn.classList.add('show');
+      else btn.classList.remove('show');
+    });
+
+    // =============================================
+    // 7. CLOCK
+    // =============================================
+    (function() {
+      const clock = document.getElementById('clockDisplay');
+      if (!clock) return;
+      function updateClock() {
+        const now = new Date();
+        clock.textContent = now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+    })();
+
+    // =============================================
+    // 8. MODAL (Quote)
+    // =============================================
+    function openQuote() { document.getElementById('quoteModal').classList.add('active'); document.body.style.overflow = 'hidden'; }
+    function closeQuote() { document.getElementById('quoteModal').classList.remove('active'); document.body.style.overflow = 'auto'; }
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeQuote(); });
+    document.getElementById('quoteModal').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeQuote(); });
+    function sendQuote() {
+      const name = document.getElementById('quoteName').value.trim();
+      const phone = document.getElementById('quotePhone').value.trim();
+      const service = document.getElementById('quoteService').value;
+      if (!name || !phone) { alert('⚠️ الرجاء إدخال الاسم ورقم الهاتف'); return; }
+      alert(`✅ تم استلام طلب عرض السعر بنجاح!\nالاسم: ${name}\nالهاتف: ${phone}\nالخدمة: ${service}\nسنقوم بالتواصل معك فوراً.`);
+      closeQuote();
+      document.getElementById('quoteName').value = '';
+      document.getElementById('quotePhone').value = '';
+    }
+
+    // =============================================
+    // 9. REVEAL ANIMATIONS
+    // =============================================
+    document.addEventListener('DOMContentLoaded', () => {
+      const items = document.querySelectorAll('.testimonial-card, .about-image img, .contact-box, .flip-card, .order-box');
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, { threshold: 0.1 });
+      items.forEach(item => {
+        item.style.opacity = '0';
+        item.style.transform = 'translateY(25px)';
+        item.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+        obs.observe(item);
+      });
+    });
+
+    // =============================================
+    // 10. ORDER FORM - WhatsApp
+    // =============================================
+    function sendOrder(e) {
+      e.preventDefault();
+      
+      const name = document.getElementById('orderName').value.trim();
+      const company = document.getElementById('orderCompany').value.trim();
+      const service = document.getElementById('orderService').value;
+      const paperType = document.getElementById('orderPaperType').value;
+      const weight = document.getElementById('orderWeight').value.trim();
+      const phone = document.getElementById('orderPhone').value.trim();
+
+      if (!name || !service || !paperType || !weight || !phone) {
+        alert('⚠️ الرجاء ملء جميع الحقول المطلوبة');
+        return;
+      }
+
+      // بناء الرسالة
+      let message = 'السلام عليكم استاذ احمد%0A';
+      message += '📋 طلب شغل جديد:%0A';
+      message += `👤 الاسم: ${name}%0A`;
+      if (company) message += `🏢 الشركة: ${company}%0A`;
+      message += `📌 الخدمة: ${service}%0A`;
+      message += `📄 نوع الورق: ${paperType}%0A`;
+      message += `⚖️ مقاس الورق: ${weight}%0A`;
+      message += `📱 الهاتف: ${phone}%0A`;
+      message += '---%0A';
+      message += '📩 يرجى التواصل مع العميل في أقرب وقت.';
+
+      // رابط واتساب مع الرسالة
+      const waUrl = `https://wa.me/201000209494?text=${message}`;
+      window.open(waUrl, '_blank');
+    }
+  </script>
+
+</body>
+</html>
